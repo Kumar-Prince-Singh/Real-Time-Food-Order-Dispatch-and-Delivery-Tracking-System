@@ -33,7 +33,7 @@ services:
 
   migrate:
     build:
-      context: .
+      context: ./backend
       dockerfile: Dockerfile
     container_name: tomato_live_migrate
     depends_on:
@@ -46,7 +46,7 @@ services:
 
   api:
     build:
-      context: .
+      context: ./backend
       dockerfile: Dockerfile
     container_name: tomato_live_api
     restart: unless-stopped
@@ -85,7 +85,7 @@ services:
 
   worker:
     build:
-      context: .
+      context: ./backend
       dockerfile: Dockerfile
     container_name: tomato_live_worker
     restart: unless-stopped
