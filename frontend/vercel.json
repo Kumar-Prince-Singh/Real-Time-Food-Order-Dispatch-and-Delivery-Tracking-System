@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://real-time-food-order-dispatch-and.onrender.com/api/:path*"
+    },
+    {
+      "source": "/health",
+      "destination": "https://real-time-food-order-dispatch-and.onrender.com/health"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
