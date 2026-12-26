@@ -23,7 +23,7 @@ RUN apk add --no-cache openssl
 ENV NODE_ENV=production
 
 COPY package*.json ./
-RUN npm ci --omit=dev
+RUN npm ci --omit=dev && npm install --no-save prisma@5.22.0
 
 COPY prisma ./prisma/
 RUN npx prisma generate
@@ -32,4 +32,4 @@ COPY --from=builder /app/dist ./dist
 
 EXPOSE 5000
 
-CMD ["node", "dist/server.js"]
+CMD ["sh", "-c", "./node_modules/.bin/prisma migrate deploy && node dist/server.js"]
